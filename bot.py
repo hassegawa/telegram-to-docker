@@ -5,7 +5,7 @@ from telegram.ext import Application, CommandHandler, MessageHandler, filters, C
 
 # --- CONFIGURATION ---
 # Certifique-se de que este arquivo está no mesmo diretório do ShellBot.sh
-SHELLBOT_SCRIPT = "/app/ShellBot.sh"
+SHELLBOT_SCRIPT = "/app/shellbot.sh"
 # ----------------------
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
