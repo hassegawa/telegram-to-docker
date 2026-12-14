@@ -23,7 +23,7 @@ declare -a PROJECTS=()
 find_projects() {
 # Usa o argumento passado OU a variável de ambiente PATH_BASE
     local path_base="${1:-$PATH_BASE}"
-    local arquivo_json="./data/./data/projeto.json"
+    local arquivo_json="./data/projeto.json"
     local id=1
     local primeiro=true
 
@@ -67,7 +67,7 @@ find_projects() {
 gerenciar_projeto_compose() {
     local acao="$1"
     local linhas="${2:-10}"
-    local arquivo_json="./data/./data/projeto.json"
+    local arquivo_json="./data/projeto.json"
 
     # 1. Validações
     if [[ -z "$PATH_BASE" ]]; then
@@ -135,7 +135,7 @@ gerenciar_projeto_compose() {
 
 cmd_select() {
     local id="$1"
-    local arquivo_json="./data/./data/projeto.json"
+    local arquivo_json="./data/projeto.json"
 
     local nome_projeto
     nome_projeto=$(grep -E "\"id\": *${id}," "$arquivo_json" | sed -E 's/.*"projeto": *"([^"]+)".*/\1/')
