@@ -1,7 +1,9 @@
 name: Docker Image CI
 
 on:
-  create
+  push:
+    branches:
+      - main
 
 jobs:
   push_to_registry:
