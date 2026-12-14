@@ -1,0 +1,20 @@
+services:
+  shellbot_orchestrator:
+    # Use a imagem que acabamos de construir
+    #build:
+    #  context: .
+    #  dockerfile: Dockerfile
+    image: hassegawa/telegram-to-docker
+
+    env_file: ".env"
+  
+    # Mapeia o diretório atual do host (onde o shellbot.sh está)
+    # para o diretório /app dentro do container.
+    volumes:
+      - .:/app
+      # ESSENCIAL: Mapeia o Docker socket do host para que o container possa rodar comandos docker/docker compose
+      - /var/run/docker.sock:/var/run/docker.sock
+    
+    # Não é estritamente necessário, mas garante que o container tenha privilégios 
+    # para executar comandos docker/docker compose
+    privileged: true
