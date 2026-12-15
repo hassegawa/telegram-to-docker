@@ -1,10 +1,10 @@
 services:
   shellbot_orchestrator:
     # Use a imagem que acabamos de construir
-    #build:
-    #  context: .
-    #  dockerfile: Dockerfile
-    image: hassegawa/telegram-to-docker
+    build:
+      context: .
+      dockerfile: Dockerfile
+    #image: hassegawa/telegram-to-docker
 
     env_file: 
       - .env

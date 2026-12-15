@@ -1,4 +1,3 @@
-````undefined
 # 🐳 Telegram-to-Docker Setup Guide
 
 This guide provides step-by-step instructions for setting up and running the Telegram-to-Docker orchestration bot.
@@ -81,6 +80,8 @@ Start the bot services in detached mode:
 ```bash
 docker compose up -d
 ```
+
+## /help to show help
 
 ---
 
@@ -170,3 +171,5 @@ Inicie os serviços do bot em modo desanexado (background):
 ```bash
 docker compose up -d
 ```
+
+## /help para ajuda

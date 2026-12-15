@@ -83,7 +83,7 @@ def main():
 
     # --- Command Handlers ---
     # /start
-    application.add_handler(CommandHandler("start", start))
+    application.add_handler(CommandHandler("help", start))
 
     # handlers que aceitam múltiplos argumentos, como /logs --tail 50 api
     # Usamos MessageHandler com regex para capturar o comando e todos os argumentos que o seguem.
