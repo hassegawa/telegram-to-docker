@@ -39,7 +39,7 @@ async def execute_ShellBot(update: Update, context: ContextTypes.DEFAULT_TYPE, c
     # O comando pode receber múltiplos argumentos, por isso usamos o comando completo.
     full_command = f"{SHELLBOT_SCRIPT} {command}"
 
-    await update.message.reply_text(f"⏳ Executando comando: `{full_command}`. Aguarde...", parse_mode='Markdown')
+    await update.message.reply_text(f"⏳ Executando comando: `{command}`. Aguarde...", parse_mode='Markdown')
 
     try:
         # Executa o comando no subprocess.capture_output=True para obter stdout/stderr
