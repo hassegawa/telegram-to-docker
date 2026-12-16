@@ -31,6 +31,8 @@ O ShellBot é projetado para ser executado no **diretório pai** que contém vá
 
 Certifique-se de que seu ambiente de trabalho possui a seguinte estrutura (exemplo):
 
+Ensure that your working environment has the following structure (example):
+
 ```
 .
 ├── ~/services/
@@ -40,7 +42,7 @@ Certifique-se de que seu ambiente de trabalho possui a seguinte estrutura (exemp
 │   │   └── docker-compose.yml
 │   └── projeto-database/
 │       └── docker-compose.yml
-└── ShellBot.sh
+
 ```
 
 ### 2. Execução do Script
