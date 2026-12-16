@@ -90,26 +90,14 @@ async def execute_ShellBot(update: Update, context: ContextTypes.DEFAULT_TYPE, c
 
 def main():
     """Função principal para inicializar o bot."""
-    # ⚠️ OBSERVAÇÃO: Substitua 'SEU_TOKEN_AQUI' pelo token real do seu bot do BotFather
     TOKEN = os.environ.get('TELEGRAM_TOKEN')
 
     # Cria a aplicação e passa o token
     application = Application.builder().token(TOKEN).build()
 
     # --- Command Handlers ---
-    # /start
+    # /help
     application.add_handler(CommandHandler("help", start))
-
-    # handlers que aceitam múltiplos argumentos, como /logs --tail 50 api
-    # Usamos MessageHandler com regex para capturar o comando e todos os argumentos que o seguem.
-    # Captura qualquer mensagem que NÃO comece com /
-    # O handler de /logs é especial pois o argumento deve ser concatenado:
-    # async def handle_logs(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    #     # O texto do comando é o texto integral recebido após o /logs
-    #     message_text = context.args[0] if context.args else ""
-    #     await execute_ShellBot(update, context, f"logs {message_text}")
-
-    # application.add_handler(CommandHandler("logs", handle_logs))
 
 
     # Handler genérico para todos os outros comandos (setup, list, stop, etc.)
