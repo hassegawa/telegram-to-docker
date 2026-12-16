@@ -205,7 +205,7 @@ cmd_update() {
 }
 
 cmd_logs() {
-    local linhas="${3:-10}"
+    local linhas="${1:-10}"
     gerenciar_projeto_compose "logs" "$linhas"
 }
 
@@ -250,7 +250,7 @@ case "$1" in
         cmd_pull
         ;;
     update)
-        cmd_pull
+        cmd_update
         ;;    
     *)
         echo "--------------------------------------------------------------------"

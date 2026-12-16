@@ -33,7 +33,7 @@ Certifique-se de que seu ambiente de trabalho possui a seguinte estrutura (exemp
 
 ```
 .
-├── projects/
+├── ~/services/
 │   ├── projeto-api-auth/
 │   │   └── docker-compose.yml
 │   ├── projeto-web-client/

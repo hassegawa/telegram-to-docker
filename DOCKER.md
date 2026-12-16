@@ -9,6 +9,20 @@ Before starting, ensure you have:
 2.  Docker Compose (or the modern `docker compose` command) installed.
 3.  BotFather credentials for a Telegram Bot Token.
 
+Ensure that your working environment has the following structure (example):
+
+```
+.
+├── ~/services/
+│   ├── projeto-api-auth/
+│   │   └── docker-compose.yml
+│   ├── projeto-web-client/
+│   │   └── docker-compose.yml
+│   └── projeto-database/
+│       └── docker-compose.yml
+
+```
+
 ## ⚙️ Setup Steps
 
 ### 1. Create a Telegram Bot
@@ -35,12 +49,18 @@ Create a `.env` file in the current directory and populate it with your necessar
 __`.env` Example:__
 
 ```env
+
 PATH_BASE=/app/server
-TELEGRAM_TOKEN=YOUR_TELEGRAM_BOT_TOKEN 
+TELEGRAM_TOKEN=YOUR_TELEGRAM_BOT_TOKEN
+UNSAFE_MODE=false  
+AUTHORIZED_USERS=123456789,987654321
+
 ```
 
-- `PATH_BASE`: The base path where your application services are located (e.g., `/app/server`).
+- `PATH_BASE`: The base path where your application services are located (e.g., `/app/services`).
 - `TELEGRAM_TOKEN`: The unique token provided by BotFather.
+- `UNSAFE_MODE`: false , If true AUTHORIZED_USERS not required
+- `AUTHORIZED_USERS`: List of authorized users, "data-peer-id"
 
 ### 4. Define Docker Compose
 
@@ -60,7 +80,7 @@ services:
       - .env
     volumes:
       # Mounts the local service directory so the container can access other services
-      - /home/USER/services:/app/server
+      - /home/USER/services:/app/services
       # Mounts data directory for persistent storage
       - ./data:/app/data
       # CRITICAL: Mounts the host's Docker socket. This allows the container 
@@ -97,6 +117,20 @@ Antes de começar, certifique-se de ter:
 2. Docker Compose (ou o comando moderno `docker compose`) instalado.
 3. Credenciais do BotFather para obter um Token de Bot Telegram.
 
+Certifique-se de que seu ambiente de trabalho possui a seguinte estrutura (exemplo):
+
+```
+.
+├── ~/services/
+│   ├── projeto-api-auth/
+│   │   └── docker-compose.yml
+│   ├── projeto-web-client/
+│   │   └── docker-compose.yml
+│   └── projeto-database/
+│       └── docker-compose.yml
+
+```
+
 ## ⚙️ Passos de Configuração
 
 ### 1. Criar um Bot Telegram
@@ -128,10 +162,14 @@ __Exemplo de `.env`:__
 ```env
 PATH_BASE=/app/server
 TELEGRAM_TOKEN=SEU_TOKEN_DO_BOT_TELEGRAM
+UNSAFE_MODE=false  
+AUTHORIZED_USERS=123456789,987654321
 ```
 
-- `PATH_BASE`: O caminho base onde seus serviços de aplicação estão localizados (ex: `/app/server`).
+- `PATH_BASE`: O caminho base onde seus serviços de aplicação estão localizados (ex: `/app/services`).
 - `TELEGRAM_TOKEN`: O token único fornecido pelo BotFather.
+- `UNSAFE_MODE`: false , Se true AUTHORIZED_USERS não é necessário
+- `AUTHORIZED_USERS`: Lista de usuário permitidos, "data-peer-id"
 
 ### 4. Definir o Docker Compose
 
@@ -151,7 +189,7 @@ services:
       - .env
     volumes:
       # Monta o diretório local dos serviços para que o container possa acessar outros serviços
-      - /home/USER/services:/app/server
+      - /home/USER/services:/app/services
       # Monta o diretório de dados para armazenamento persistente
       - ./data:/app/data
       # CRÍTICO: Monta o socket Docker do host. Isso permite que o container
