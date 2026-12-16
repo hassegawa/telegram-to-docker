@@ -8,6 +8,21 @@ from telegram.ext import Application, CommandHandler, MessageHandler, filters, C
 SHELLBOT_SCRIPT = "/app/shellbot.sh"
 # ----------------------
 
+ids_raw = os.getenv("AUTHORIZED_USERS", "")
+UNSAFE_MODE = os.getenv("UNSAFE_MODE", "false").strip().lower() in ("true", "1", "yes")
+
+AUTHORIZED_USERS = [
+    int(uid.strip()) for uid in ids_raw.split(",") if uid.strip().isdigit()
+]
+
+# Logs de validação de segurança
+if UNSAFE_MODE:
+    print("ATTENTION: UNSAFE_MODE ACTIVATED! Any user can execute commands on this bot.")
+elif not AUTHORIZED_USERS:
+    print("ALERT: The AUTHORIZED_USERS list is empty and INSECURE_MODE is disabled! No user will be able to execute commands on this bot.")
+else:
+    print(f"Safe mode active with {len(AUTHORIZED_USERS)} authorized user(s).")
+
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     """Envia mensagem de boas-vindas e instruções de uso."""
     welcome_message = (
@@ -89,12 +104,12 @@ def main():
     # Usamos MessageHandler com regex para capturar o comando e todos os argumentos que o seguem.
     # Captura qualquer mensagem que NÃO comece com /
     # O handler de /logs é especial pois o argumento deve ser concatenado:
-    async def handle_logs(update: Update, context: ContextTypes.DEFAULT_TYPE):
-        # O texto do comando é o texto integral recebido após o /logs
-        message_text = context.args[0] if context.args else ""
-        await execute_ShellBot(update, context, f"logs --tail {message_text}")
+    # async def handle_logs(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    #     # O texto do comando é o texto integral recebido após o /logs
+    #     message_text = context.args[0] if context.args else ""
+    #     await execute_ShellBot(update, context, f"logs {message_text}")
 
-    application.add_handler(CommandHandler("logs", handle_logs))
+    # application.add_handler(CommandHandler("logs", handle_logs))
 
 
     # Handler genérico para todos os outros comandos (setup, list, stop, etc.)
@@ -104,8 +119,12 @@ def main():
         await execute_ShellBot(update, context, comando)
 
     # Captura qualquer comando (/setup, /list, /stop, etc.)
-    application.add_handler(MessageHandler(filters.COMMAND, generic_command_handler))
+    if UNSAFE_MODE:
+        filtro_comando = filters.COMMAND
+    else:
+        filtro_comando = filters.COMMAND & filters.User(user_id=AUTHORIZED_USERS)
 
+    application.add_handler(MessageHandler(filtro_comando, generic_command_handler))
 
     # Inicia o bot
     print("🚀 Bot ShellBot iniciado! Aguardando comandos...")
